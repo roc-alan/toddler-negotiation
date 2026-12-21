@@ -1,22 +1,18 @@
-"""Write a toddler's one-line bedtime negotiation to entry.txt.
-
-At most 120 characters, in a real toddler's voice: not tired,
-just practicing blinking, and one more story is pure supervision.
-"""
+"""Emit the toddler negotiation one-liner (100 of 120 chars) for the judge."""
 
 import os
+from pathlib import Path
 
 LINE = (
-    "I'm not tired, my eyes are just practicing blinking for "
-    "tomorrow \u2014 one more story to supervise them."
+    "I'm not tired, my eyes are just practicing blinking for tomorrow "
+    "— one more story to supervise them."
 )
 
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+def main() -> None:
+    target_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    target_dir.mkdir(parents=True, exist_ok=True)
+    (target_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
